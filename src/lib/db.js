@@ -1,5 +1,13 @@
 
 const mysql = require('mysql2/promise');
+const fs = require('fs');
+
+const ssl = process.env.DB_SSL === 'true'
+  ? {
+      rejectUnauthorized: true,
+      ...(process.env.DB_SSL_CA ? { ca: fs.readFileSync(process.env.DB_SSL_CA) } : {})
+    }
+  : undefined;
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -11,7 +19,7 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   namedPlaceholders: true,
   timezone: 'Z',
-  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined
+  ssl
 });
 
 module.exports = pool;

@@ -13,6 +13,7 @@ Codify is a Node.js/Express e-learning application covering student and instruct
 ## Local development
 
 1. Copy `.env.example` to `.env`. Set `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and a unique `JWT_SECRET` of at least 32 characters.
+   Set `DB_SSL=true` for a TLS-enabled database; configure `DB_SSL_CA` with the trusted CA bundle path when needed.
 2. Against a new development database, run `sql/schema.sql`. If using Person 1's existing database, back it up and reconcile the schema instead of running the file blindly.
 3. Install dependencies with `npm ci`.
 4. Start the server with `npm start`; the website and API are served at `http://localhost:3001`.
@@ -50,6 +51,8 @@ npm test
 ```
 
 The test suite uses Node's built-in test runner. AWS integrations require a deployed AWS environment and are not exercised by the local unit tests.
+
+GitHub Actions runs tests on pushes and pull requests. Its optional AWS deployment job requires the OIDC role and repository variables described in [docs/ci-cd.md](./docs/ci-cd.md).
 
 ## Important security notes
 
