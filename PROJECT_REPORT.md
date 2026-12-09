@@ -39,7 +39,7 @@ The intended traffic path uses public HTTPS at CloudFront, a load balancer for A
 - **Cloud model:** AWS public cloud.
 - **Service model:** managed platform services (ECS Fargate, RDS, S3, CloudFront, ALB, Secrets Manager, CloudWatch, and SES) plus serverless Lambda functions.
 - **Deployment:** container image in ECR, deployed as an ECS Fargate service; Lambda functions handle video processing and certificate generation.
-- **Automation:** A GitHub Actions workflow has been added to test the project and build the API image. Its first run is pending. An optional deployment job uses GitHub OIDC and is intentionally skipped until an appropriately scoped AWS role and repository variables are configured.
+- **Automation:** GitHub Actions successfully ran the tests and Docker build for commit `dee8f58`. The optional deployment job was skipped because the AWS OIDC role and repository variables are not configured.
 
 ## Requirement verification
 
@@ -50,7 +50,7 @@ The intended traffic path uses public HTTPS at CloudFront, a load balancer for A
 | 3 | Security | **Partial** | Source uses bcrypt password hashing, JWTs in HttpOnly cookies, and Secure cookies in production. Database TLS previously disabled certificate verification; the source has now been changed to verify the server certificate. The running service must be redeployed for that change to take effect. At-rest encryption, IAM scope, and CloudFront-to-ALB HTTPS remain unverified; the origin hop is reported as HTTP. |
 | 4 | Scalability with load-test evidence | **Partial** | A 60-second test with 10 concurrent virtual users sent 3,346 requests to `/api/health`: 3,346 succeeded, 0 failed; p50 153 ms, p95 309 ms, max 1,198 ms. This endpoint test does **not** prove ECS scale-out. ECS auto scaling and CloudWatch task/CPU evidence are still needed. |
 | 5 | Monitoring dashboard and working alert | **Not verified** | No AWS console/CLI evidence was available for a dashboard, alarm, notification subscription, or a delivered alert. |
-| 6 | Automation (CI/CD or IaC) | **CI configured; CD pending** | GitHub Actions is configured to run tests and a Docker build; its first run is pending. The deployment job requires a branch-restricted OIDC role and repository variables; the AWS role has not been created or tested. |
+| 6 | Automation (CI/CD or IaC) | **CI verified; CD pending** | [GitHub Actions run](https://github.com/RuqayahAmro/codify/actions/runs/48286490880) passed `npm ci`, `npm test`, and Docker build. Deployment was skipped because the branch-restricted OIDC role and repository variables are not configured. |
 | 7 | Project report | **Draft complete** | This report includes the architecture, service/deployment model, requirement evidence, and a planning cost estimate below. Update it with AWS console evidence before final submission. |
 
 ## Security notes
