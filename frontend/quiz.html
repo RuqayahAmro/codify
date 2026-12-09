@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Take a quiz — Codify</title><link rel="stylesheet" href="/styles.css"><script defer src="/quiz.js"></script></head>
+<body>
+  <header class="site-header"><a class="brand" href="/">Codify</a><nav><a href="/dashboard.html">Dashboard</a></nav></header>
+  <main>
+    <section class="panel form-panel">
+      <p class="eyebrow">Knowledge check</p><h1>Available quizzes</h1>
+      <form id="load-quizzes" class="form-grid">
+        <label>Lesson ID<input name="lesson_id" id="lesson_id" type="number" min="1" required></label>
+        <button class="button button-quiet">Load quizzes</button>
+      </form>
+      <div id="quiz-selection"></div>
+      <p id="timer" class="eyebrow" aria-live="polite"></p>
+      <form id="answers" class="form-grid"></form>
+      <button id="submit-quiz" class="button button-primary" type="button" hidden>Submit answers</button>
+      <p id="message" class="notice" role="status"></p>
+      <div id="result"></div>
+    </section>
+  </main>
+  <footer><span>Codify</span><span>Quiz</span></footer>
+</body>
+</html>

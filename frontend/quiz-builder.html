@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quiz builder — Codify</title><link rel="stylesheet" href="/styles.css"><script defer src="/quiz-builder.js"></script></head>
+<body>
+  <header class="site-header"><a class="brand" href="/">Codify</a><nav><a href="/dashboard.html">Dashboard</a></nav></header>
+  <main>
+    <section class="panel form-panel">
+      <p class="eyebrow">Instructor workspace</p><h1>Create a quiz</h1>
+      <form id="quiz-form" class="form-grid">
+        <label>Lesson ID<input name="lesson_id" id="lesson_id" type="number" min="1" required></label>
+        <label>Quiz title<input name="title" required maxlength="255"></label>
+        <label>Description<textarea name="description"></textarea></label>
+        <label>Duration (minutes)<input name="duration_minutes" type="number" min="1" max="300" value="15" required></label>
+        <label>Maximum attempts<input name="max_attempts" type="number" min="1" max="20" value="2" required></label>
+        <label>Passing score (%)<input name="passing_score" type="number" min="0" max="100" value="60" required></label>
+        <button class="button button-primary">Create quiz</button><p class="notice" role="status"></p>
+      </form>
+    </section>
+    <section id="question-builder" class="panel form-panel" hidden>
+      <p class="eyebrow">Add questions</p><h2 id="active-quiz"></h2>
+      <form id="question-form" class="form-grid">
+        <label>Question<textarea name="question_text" required></textarea></label>
+        <label>Type<select name="question_type" id="question-type"><option value="mcq">Multiple choice</option><option value="true_false">True / false</option></select></label>
+        <label>Points<input name="points" type="number" min="0.01" step="0.01" value="1" required></label>
+        <div id="options"></div>
+        <button class="button button-quiet" type="submit">Add question</button>
+        <p class="notice" role="status"></p>
+      </form>
+      <ol id="question-list"></ol>
+      <button id="publish" class="button button-primary" type="button">Publish quiz</button>
+      <p id="publish-message" class="notice" role="status"></p>
+    </section>
+  </main>
+  <footer><span>Codify</span><span>Quiz builder</span></footer>
+</body>
+</html>

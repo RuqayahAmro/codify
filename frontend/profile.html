@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profile — Codify</title><link rel="stylesheet" href="/styles.css"><script defer src="/profile.js"></script><script defer src="/app.js"></script></head>
+<body>
+  <header class="site-header"><a class="brand" href="/">Codify</a><nav id="nav"></nav><button id="language" class="button button-quiet" type="button">العربية</button></header>
+  <main><section class="panel form-panel"><p class="eyebrow">Account</p><h1 data-i18n="profile">Profile settings</h1>
+    <form id="profile-form" class="form-grid">
+      <label><span data-i18n="name">Full name</span><input name="name" required minlength="2"></label>
+      <label><span data-i18n="email">Email</span><input id="email" type="email" disabled></label>
+      <label>Current password<input name="current_password" type="password" autocomplete="current-password"></label>
+      <label>New password<input name="new_password" type="password" minlength="10" autocomplete="new-password"></label>
+      <button class="button button-primary" data-i18n="save">Save profile</button><p class="notice" role="status"></p>
+    </form>
+  </section></main>
+  <footer><span>Codify</span><span data-i18n="footer">Learn. Practice. Grow.</span></footer>
+</body>
+</html>

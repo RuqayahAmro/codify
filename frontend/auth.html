@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in — Codify</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<body>
+  <header class="site-header"><a class="brand" href="/">Codify</a><nav id="nav"></nav><button id="language" class="button button-quiet" type="button">العربية</button></header>
+  <main><section class="panel form-panel">
+    <p class="eyebrow" data-i18n="welcome">Welcome to Codify</p><h1 data-i18n="account">Your learning account</h1>
+    <div class="section-heading"><button id="show-login" class="button button-quiet" type="button" data-i18n="login">Sign in</button><button id="show-register" class="button button-quiet" type="button" data-i18n="register">Create account</button></div>
+    <form id="login-form" class="form-grid">
+      <label><span data-i18n="email">Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label><span data-i18n="password">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button button-primary" type="submit" data-i18n="login">Sign in</button>
+    </form>
+    <form id="register-form" class="form-grid" hidden>
+      <label><span data-i18n="name">Full name</span><input name="name" autocomplete="name" required minlength="2"></label>
+      <label><span data-i18n="email">Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label><span data-i18n="password">Password</span><input name="password" type="password" autocomplete="new-password" required minlength="10"></label>
+      <button class="button button-primary" type="submit" data-i18n="register">Create student account</button>
+      <p class="notice" data-i18n="roleInfo">New accounts are students. Instructors are invited by an administrator.</p>
+    </form>
+    <p id="form-message" class="notice" role="status"></p>
+  </section></main>
+  <footer><span>© <span id="year"></span> Codify</span><span data-i18n="footer">Learn. Practice. Grow.</span></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lesson player — Codify</title><link rel="stylesheet" href="/styles.css"><script defer src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script><script defer src="/player.js"></script></head>
+<body>
+  <header class="site-header"><a class="brand" href="/">Codify</a><nav><a href="/dashboard.html">Dashboard</a></nav></header>
+  <main>
+    <section class="content-section">
+      <div class="section-heading"><div><p class="eyebrow">Lesson</p><h1>Video player</h1></div>
+        <form id="load-form" class="search-form"><label class="sr-only" for="lesson">Lesson ID</label><input id="lesson" placeholder="Lesson ID" type="number" min="1" required><button class="button button-primary">Load</button></form>
+      </div>
+      <video id="video" controls playsinline preload="metadata" style="width:100%;max-height:70vh;background:#0f172a;border-radius:14px"></video>
+      <div class="section-heading">
+        <label>Quality <select id="quality"><option value="-1">Auto</option></select></label>
+        <label>Speed <select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+      </div>
+      <p id="player-message" class="notice" role="status"></p>
+    </section>
+  </main>
+  <footer><span>Codify</span><span>Secure HLS playback</span></footer>
+</body>
+</html>

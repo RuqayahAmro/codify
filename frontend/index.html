@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Codify online learning platform">
+  <title>Codify — Learn at your pace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Codify</a>
+    <nav id="nav" aria-label="Main navigation"></nav>
+    <button id="language" class="button button-quiet" type="button" aria-label="Change language">العربية</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">Learn something new</p>
+        <h1 data-i18n="headline">Build skills that move you forward.</h1>
+        <p class="hero-copy" data-i18n="subheadline">Explore practical courses, learn at your own pace, and earn certificates as you progress.</p>
+        <a class="button button-primary" href="#catalog" data-i18n="explore">Explore courses</a>
+      </div>
+      <div class="hero-mark" aria-hidden="true">C<span>.</span></div>
+    </section>
+    <section id="dashboard" class="content-section" hidden></section>
+    <section id="catalog" class="content-section">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="catalogEyebrow">Find your next step</p><h2 data-i18n="catalog">Popular courses</h2></div>
+        <form id="search-form" class="search-form"><label class="sr-only" for="search" data-i18n="search">Search courses</label><input id="search" type="search" placeholder="Search courses"><button class="button button-quiet" data-i18n="searchButton">Search</button></form>
+      </div>
+      <div id="course-grid" class="course-grid" aria-live="polite"></div>
+      <p id="catalog-message" class="notice" role="status"></p>
+    </section>
+    <section id="instructor-tools" class="content-section" hidden></section>
+  </main>
+  <footer><span>© <span id="year"></span> Codify</span><span data-i18n="footer">Learn. Practice. Grow.</span></footer>
+</body>
+</html>

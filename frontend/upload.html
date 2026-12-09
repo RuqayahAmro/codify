@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Upload lesson video — Codify</title><link rel="stylesheet" href="/styles.css"><script defer src="/upload.js"></script></head>
+<body>
+  <header class="site-header"><a class="brand" href="/">Codify</a><nav><a href="/dashboard.html">Dashboard</a></nav></header>
+  <main><section class="panel form-panel">
+    <p class="eyebrow">Instructor workspace</p><h1>Upload a lesson video</h1>
+    <form id="upload-form" class="form-grid">
+      <label>Lesson ID<input id="lesson" name="lesson_id" type="number" min="1" required></label>
+      <label>MP4 file<input id="file" name="file" type="file" accept="video/mp4,.mp4" required></label>
+      <button id="upload" class="button button-primary">Upload video</button>
+    </form>
+    <pre id="out" class="notice" role="status"></pre>
+  </section></main>
+  <footer><span>Codify</span><span>Private video upload</span></footer>
+</body>
+</html>

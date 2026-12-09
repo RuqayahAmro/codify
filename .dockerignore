@@ -1,0 +1,8 @@
+node_modules
+.venv
+.env
+.git
+npm-debug.log
+*.pyc
+__pycache__
+test
